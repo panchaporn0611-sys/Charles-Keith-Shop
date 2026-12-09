@@ -1,0 +1,2100 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Kanit', sans-serif;
+  font-weight: bold;
+  
+}
+html, body {
+  overflow-x: hidden !important;
+}
+
+body {
+  font-family: 'Kanit', sans-serif;
+  font-weight: bold;
+  padding-top: 70px;  /* เผื่อความสูงของ nav bar */
+   align-items: center;
+}
+
+nav {
+   font-family: 'Kanit', sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+  position: fixed;           /* ให้ติดด้านบน */
+  top: 0;                    /* ชิดขอบบน */
+  left: 0;
+  width: 100%;               /* กว้างเต็มจอ */
+  z-index: 999;         /* ลำดับบนสุด เพื่อไม่ให้โดนภาพบัง */
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 90px;
+  border-bottom: 1px solid #dcdcdc;
+  background-color: #ffffff;
+}
+ .first-word {
+    color: rgb(253, 170, 87);
+    font-weight: bold;
+    font-family: 'Kanit', sans-serif;
+  font-size: 30px;
+ 
+  
+  }
+.logo {
+  font-family: 'Kanit', sans-serif;
+  font-size: 30px;
+  font-weight: bolder;
+  color: #000000; 
+}
+
+
+/* ป้องกันโลโก้ขึ้นบรรทัดใหม่เมื่อหน้าจอแคบ */
+nav > div:first-of-type {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 4px;                  /* เว้นช่องระหว่าง charles และ & keith */
+  white-space: nowrap !important;  /* ห้ามตัดบรรทัด */
+}
+
+.first-word,
+.logo,
+nav > div:first-of-type {
+  white-space: nowrap !important;  /* ซ้ำอีกชั้นเพื่อกัน override */
+}
+
+
+.menu {
+  position: relative;
+  list-style: none;
+  display: flex;
+  gap: 9px;
+  margin: 0;
+  font-weight: 900;
+    
+  white-space: nowrap;      /* ไม่ให้ขึ้นบรรทัดใหม่ */
+  max-width: 100%;          /* จำกัดให้พอดีกับคอนเทนเนอร์ */
+}
+
+@media (max-width: 992px) {
+  .menu {
+    opacity: 0;
+    pointer-events: none;   /* คลิกไม่ได้ */
+    transform: translateY(-10px);
+    transition: opacity .2s ease;
+  }
+}
+
+
+.menu  a {
+  text-decoration: none;
+  color: #000;
+ 
+  font-size: 16px;
+  transition: color 0.3s ease;
+  margin: 15px 10px;
+}
+.has-dropdown{
+position: relative;
+padding-bottom: 10px;
+
+}
+/* ดรอปดาวน์แถวเดียว */
+.dropdown-bar {
+  display: none;
+  position: absolute;
+  top: 116%;
+  left: -400%;
+  background-color: #fff;
+  padding: 20px 30px 50px;
+  padding-right: 50px;
+  margin-right: 80px;
+  
+  border-top: 1px solid #eee;
+  z-index: 999;
+  width: auto;
+  min-width: 1130px;
+  max-width: 10000px;
+}
+
+
+.dropdown-bar a {
+  text-decoration: none;
+  color: #000000;
+  margin-right: 20px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.dropdown-bar a:hover {
+text-decoration: underline;
+}
+
+/* เมื่อชี้เมนูแสดง dropdown */
+.has-dropdown:hover .dropdown-bar {
+  display: block;
+}
+.has-dropdown{
+position: relative;
+}
+/* เส้นใต้เมื่อ hover เมนูหลัก */
+.menu > li:hover > a {
+  border-bottom: 3px solid #000000; /* หรือสีที่ต้องการ */
+  padding-bottom: 22px; /* ขยับขึ้นเล็กน้อยเพื่อเว้นให้เห็นเส้น */
+}
+
+
+.has-dropdown1 {
+  position: relative; /* จำเป็นสำหรับ dropdown */
+}
+
+.dropdown-bar1 {
+   display: none;
+  position: absolute;
+  top: 116%;
+  left: -400%;
+  background-color: #fff;
+  padding: 20px 30px 50px;
+  padding-right: 50px;
+  margin-right: 80px;
+  
+  border-top: 1px solid #eee;
+  z-index: 999;
+  width: auto;
+  min-width: 1130px;
+  max-width: 10000px;
+}
+
+.dropdown-bar1 a {
+  display: block;
+  padding: 0px 0px;
+  text-decoration: none;
+  color: black;
+}
+
+
+
+/* แสดง dropdown เวลา hover li */
+.has-dropdown1:hover .dropdown-bar1 {
+  display: flex; /* ใช้ flex เพื่อเรียงเป็น row ได้ */
+    gap: 30px 20px;   /* บน-ล่าง 10px, ซ้าย-ขวา 20px */ /* เว้นระยะระหว่าง col */
+  flex-wrap: wrap;
+  padding: 20px;
+  padding-left: 30px;
+  padding-bottom: 70px;
+}
+.dropdown-bar1 .dropdown-col {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  flex: 1 1 calc(25% - 10px); /* ✅ คอลัมน์กินพื้นที่ 25% ต่อแถว (4 คอลัมน์) */
+  min-width: 200px;           /* ป้องกันหัวข้อบีบจนเล็กเกินไป */
+  max-width: calc(25% - 20px);
+  margin: 0;
+}
+
+
+
+
+.dropdown-col h4 {
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: bolder;
+  color: #000000;
+}
+.dropdown-col a {
+  display: block;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: lighter;
+  color: #000000dc;
+  padding: 0;
+  margin: 0px;
+  line-height: 1.9;    /* ลดระยะห่างระหว่างบรรทัด */
+}
+.dropdown-col h4:hover{
+  text-decoration: underline;
+
+}
+.dropdown-bar1 a:hover {
+text-decoration: underline;
+}
+
+
+.i{
+    color: #000;
+}
+.icons {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+
+}
+
+.icons img {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.language-selecto{
+  padding: 90px ;
+
+
+}
+.language-btn {
+  position: relative;
+  display: inline-block;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding:  8px 9px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 15 px;
+  margin-bottom: 10px;
+
+
+}
+.language-btn img{ 
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin: 3px;;
+}
+.language-btn:hover{
+  border: 1px solid #252525;
+}
+.swiper-wrapper.swiper {
+  width: 100%;        /* แทน 100vw */
+  max-width: 100%;    /* กันเกิน */
+  height: 780px;       /* ให้สูงตามรูปหรือ container */
+  overflow: hidden;
+  margin-top: 0;
+  position: relative;
+}
+.swiper {
+  width: 100%;        /* แทน 100vw */
+  max-width: 100%;    /* กันเกิน */
+  height: 780px;       /* ให้สูงตามรูปหรือ container */
+  overflow: hidden;
+  margin-top: 0;
+  position: relative;
+}
+.swiper1 {
+  width: 1100px;        /* แทน 100vw */
+  height: 770px;       /* ให้สูงตามรูปหรือ container */
+  overflow: hidden;
+  margin-top: 30px;
+  margin-left: -80px;
+  position: relative;
+}
+.swiper-wrapper {
+  display: flex;
+  height: 100%;
+  
+}
+
+.swiper-slide {
+  width: 1000px;
+  height: 780px;  
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 94%;             /* ให้ปรับอัตโนมัติ */
+  max-height: 100vh;        /* ไม่เกินความสูงหน้าจอ */
+  object-fit: cover;        /* ครอบพอดี */
+}
+
+
+/* ปุ่มลูกศร */
+.swiper-button-next.custom-next,
+.swiper-button-prev.custom-prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.swiper-button-next.custom-next {
+  right: 10px;
+  background-image: url('img/angle-right (1).png'); /* ใส่ไฟล์ลูกศรขวาของคุณ */
+}
+
+.swiper-button-prev.custom-prev {
+  left: 10px;
+  background-image: url('img/angle-left (1).png'); /* ใส่ไฟล์ลูกศรซ้ายของคุณ */
+}
+
+/* ซ่อนลูกศร default ของ Swiper */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  display: none;
+}
+
+/* ซ่อนไอคอน default */
+.gallerySwiper .swiper-button-next::after,
+.gallerySwiper .swiper-button-prev::after { display: none; }
+
+/* ใช้รูปของคุณ */
+.gallerySwiper .swiper-button-next.custom-next1,
+.gallerySwiper .swiper-button-prev.custom-prev1{
+  position: absolute;
+  top: 30%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 99;
+  cursor: pointer;
+}
+.gallerySwiper .swiper-button-next.custom-next1{
+  right: 10px;
+  background-image: url('img/angle-right (1).png');
+}
+.gallerySwiper .swiper-button-prev.custom-prev1{
+  left: 10px;
+  background-image: url('img/angle-left (1).png');
+}
+
+
+/* wrapper เพื่อเพิ่มพื้นที่ด้านล่าง */
+.swiper-container-wrapper {
+  position: relative;
+  padding-bottom: 0px; /* ปรับตามต้องการ ให้ dots อยู่ต่ำกว่าภาพ */
+}
+
+/* swiper ต้อง relative */
+.swiper.mySwiper {
+  position: relative;
+}
+
+/* ปรับ dots ให้อยู่ด้านล่าง wrapper */
+.swiper-pagination {
+  position: absolute;
+  bottom: 400px; /* คำนวณจาก padding-bottom ของ wrapper */
+  top: 0%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+/* ปกติทุก dot */
+.swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #8a8a8a33 !important; /* ขาว */
+  opacity: 1;
+  margin: 0 4px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+}
+
+/* dot ปัจจุบัน (active) */
+.swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: #8a8a8a11 !important; /* ขาว */
+}
+
+/* hover เฉพาะ dot ที่ไม่ใช่ active */
+.swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover {
+  background: #000000 !important; /* ดำ */
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+.section-title{
+
+ text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 35px;
+  margin-bottom: 1.5%;
+
+}
+.p {
+  text-align: center;
+  font-size: 24px;
+  margin: 30px 0 20px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 10px;
+  row-gap: -10px;
+  padding: 10px 170px;
+  justify-items: center;
+  align-items: center;
+}
+
+.category-item {
+  text-align: center;
+  margin: 5%;
+}
+
+.category-item img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.category-item p {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.top-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px 40px;
+  background-color: #ffffff;
+  max-width: 1300px;
+  align-items: center;
+  margin: auto;
+  margin-top: -10px;
+  margin-bottom: 50px;
+
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  color: #323232;
+  background: #f8f8f8;
+  padding: 20px 10px;
+  max-width: 500px;
+  max-height: 2000px;
+  
+}
+
+.feature-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-right: -5%;
+  margin-top: -7%;
+}
+
+.feature-item img.small-icon {
+  width: 30px;
+  height: 30px;
+  padding: 2px ;
+  margin-top: -5%;
+}
+.online-exclusive {
+  line-height: 1.4;
+}
+
+.online-exclusive span {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 0.9em;
+}
+
+.feature-item div {
+  font-family: 'Kanit', sans-serif;
+  font-weight: lighter;
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.6); /* ทำให้จาง */
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feature-item div strong {
+  font-family: 'Kanit', sans-serif;
+  font-size: 17px;
+  color: #000000; /* ทำให้หัวข้อยังคงเข้ม */
+  margin: 0%;
+  font-weight: bold;
+}
+
+.section-title1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 30px!important;
+  margin-top: 100px!important;
+}
+
+/* Swiper Container */
+.bestSellerSwiper {
+  padding: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0px 1px;
+  gap: 20px;
+  justify-items: center;
+  align-items: center;
+  margin-bottom: 0;
+}
+.bestSellerSwiper .swiper-slide1 {
+  margin-right: 20px;
+}
+
+.swiper-slide1 {
+  width: 200px ;
+  height: 450px;
+  margin-right: 0px;
+  margin-left: 15px;
+
+}
+
+/* Product Card */
+.product-card {
+  font-family: 'Kanit', sans-serif;
+  text-align: left;
+}
+
+.product-image-wrapper img {
+  width: 110%;
+  height: 350px;
+  object-fit: cover;
+  margin-bottom: 10px;
+
+}
+
+
+
+/* Product Text */
+.product-name {
+  font-size: 16px;
+  font-weight: lighter;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.price {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.new-price {
+  color: #e61f00;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.old-price {
+  color: #686868;
+  font-weight: lighter;
+  text-decoration: line-through;
+}
+
+.color-dots {
+  display: flex;
+  justify-content: left;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #f6f5f5fa;
+  cursor: pointer;
+  outline: 1px solid #c7c7c7;
+}
+
+/* dot ที่ถูกเลือกอยู่ */
+.dot.active {
+  outline: 1px solid #000;
+  outline-offset: 1px;
+}
+.dot:hover {
+  outline: 1px solid #000;
+  outline-offset: 1px;
+}
+
+
+.section-title2 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0px;
+  margin-top: -15%;
+}
+/* โซนโปรโมชัน */
+.promo{ margin: 40px;margin-bottom: 80px; }
+
+/* วางรูป 2 คอลัมน์ */
+.promo-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0px !important;  
+  margin-left: 50px;            /* ระยะห่างระหว่างรูป */
+  margin-right: 50px;
+}
+
+/* ให้รูปเต็มกรอบและไม่ติดช่องว่าง */
+
+/* ทำให้รูปโปรดูกว้างขึ้น */
+.promo-card{
+  width: 560px;   /* กำหนดความกว้างของกรอบ slide */
+  height: 390px;  /* ความสูงของกรอบ slide */
+  overflow: hidden;       /* ครอปรูปเกินกรอบ */
+ object-fit: cover; 
+}
+
+.promo-card img{
+  width: 100%;
+  height: 100%;           /* จากเดิม height:auto → ให้พอดีกรอบ */
+  object-fit: cover;      /* ครอปให้เต็มกรอบแบบสวย ๆ */
+  display: block;
+}
+
+
+
+.my-mc-way {
+  font-family: 'Kanit', sans-serif; /* ฟอนต์ปกติ */
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+/* ตัวเล็ก */
+.my-mc-way .small-text {
+  text-align: center;
+  font-weight: lighter;
+  font-size: 16px;
+  color: #000000;            /* สีดำ */
+  font-family: 'Kanit', sans-serif;
+}
+
+/* MC สีเหลือง + ตัวเขียน */
+.my-mc-way .mc {
+  text-align: center;
+  color: #ffc400;                 /* สีเหลือง */
+  font-family: 'Pacifico', cursive; /* ใช้ฟอนต์ที่โหลดมา */
+  font-style: normal;             /* ปกติไม่ต้อง italic */
+}
+
+/* WAY สีดำปกติ */
+.my-mc-way .way {
+  text-align: center;
+  color: #000000; 
+  font-family: 'Kanit', sans-serif;
+}
+/* กันแถบเลื่อนขวาง */
+html, body { overflow-x: hidden; }
+
+/* ขนาด/สัดส่วนรูปในแกลเลอรี่ */
+
+.style-gallery { padding: 60px 190px 0px; 
+  padding-bottom: 50px!important;
+                margin-bottom: -350px!important;
+                margin-top: -500px!important;
+              overflow-x: clip!important;}
+.section-title { text-align:center; margin: 10px 0 18px; letter-spacing: .08em; color: #000000; font-size: 24px;
+  font-weight: bold;}
+
+.style-gallery { padding: 270px; }
+.style-gallery .swiper-slide { overflow: hidden; }
+.style-gallery .swiper-slide img{
+  width: 100%; height:400px; display:block; object-fit: cover; 
+}
+
+/* ปุ่มเลื่อนของแกลเลอรี่ */
+.sg-prev, .sg-next {
+  position: absolute;       /* ต้อง absolute */
+  top: 50%;                 /* กึ่งกลางแนวตั้ง */
+  transform: translateY(-50%);
+  width: 35px; height: 35px; /* ขนาดปุ่ม */
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.sg-prev {
+  left: 10px;
+}
+
+.sg-next {
+  right: 10px;
+}
+
+/* ปุ่มไอคอนด้านใน (ถ้าใช้ arrow ของ Swiper) */
+.sg-prev::after,
+.sg-next::after {
+  font-size: 20px;
+  color: #7b7b7b;
+}
+
+/* Dots คงที่ 10 จุด */
+.sg-dots {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: -350px; /* ปรับให้ไม่ชนภาพ */
+  margin-bottom: 0px;
+  z-index: 100;
+  position: relative; /* ปรับ relative เพื่อให้ hover work */
+}
+
+.sg-dots .sg-dot {
+  width:9px;
+  height:9px;
+  border-radius: 50%;
+  background: #b7b7b7;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.sg-dots .sg-dot.active {
+  background: #232323 !important;
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.sg-dots .sg-dot:hover {
+  background: #000000 !important;
+  cursor: pointer;
+  transform: scale(1.2);
+}
+
+
+
+/* ===== สินค้าขายดี (Best Seller) ===== */
+/* ===== ส่วนสินค้าขายดีประจำสัปดาห์ ===== */
+
+
+/* ตัวคอนเทนเนอร์ Swiper */
+.bestSellerSwiper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: 150px!important;
+   /* ระยะห่างระหว่างสินค้ากับ section ถัดไป */
+  padding-bottom: 10px!important;  /* เว้นที่สำหรับ scrollbar */
+  overflow: visible;
+}
+
+/* ตัวสไลด์ */
+.bestSellerSwiper .swiper-slide1 {
+  flex: 0 0 calc(20% - 14px) !important;  /* แสดง 5 รูปต่อแถว */
+  width: calc(20% - 14px) !important;
+  margin-right: 18px;                     /* ระยะห่างระหว่างการ์ด */
+  box-sizing: border-box;
+}
+
+.bestSellerSwiper .swiper-slide1:last-child {
+  margin-right: 0;
+}
+
+/* การ์ดสินค้า */
+.product-card {
+  text-align: left;
+  font-family: 'Kanit', sans-serif;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;           /* ให้รูปได้สัดส่วนเหมือนในภาพ */
+  object-fit: cover;
+  border-radius: 0!important;
+  margin-bottom: 10px;
+}
+
+/* ชื่อและราคา */
+.product-name {
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.price {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.new-price {
+  color: #e61f00;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.old-price {
+  color: #686868;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+/* จุดสี */
+.color-dots {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+ 
+  border: 1.5px solid #f6f5f5;
+  outline: 1px solid #c7c7c7;
+  cursor: pointer;
+}
+.dot:hover,
+.dot.active {
+  outline: 1px solid #000;
+  outline-offset: 1px;
+}
+
+/* ===== Scrollbar ===== */
+.bestSellerSwiper .swiper-scrollbar {
+  position: absolute;
+  left: 50%!important;
+  transform: translateX(-50%);
+  bottom: 300px !important;             /* ชิดขอบล่างของรูปสินค้า */
+  width: 190%!important;            /* ความยาว scrollbar */
+  height: 6px!important;
+  background: #f1f1f1;
+  border-radius: 999px!important;
+  z-index: 10;
+}
+
+.bestSellerSwiper .swiper-scrollbar-drag {
+  background: #d3d3d3;
+  border-radius: 999px!important;
+  width: 50%!important;
+  left: 0%!important;
+
+
+}
+
+
+
+  /* ===== สินค้าใหม่ (Best Seller) ===== */
+
+.newProductSwiper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: 130px!important;
+   /* ระยะห่างระหว่างสินค้ากับ section ถัดไป */
+  padding-bottom: 50px!important;  /* เว้นที่สำหรับ scrollbar */
+  overflow: visible;
+}
+
+.newProductSwiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.newProductSwiper .swiper-slide1 {
+   flex: 0 0 calc(20% - 14px) !important;  /* แสดง 5 รูปต่อแถว */
+  width: calc(20% - 14px) !important;
+  margin-right: 18px;                     /* ระยะห่างระหว่างการ์ด */
+  box-sizing: border-box;
+}
+
+.newProductSwiper .swiper-scrollbar {
+  position: absolute;
+  left: 65%!important;
+  transform: translateX(-50%);
+  bottom: 290px !important;             /* ชิดขอบล่างของรูปสินค้า */
+  width: 120%!important;            /* ความยาว scrollbar */
+  height: 6px!important;
+  background: #f1f1f1;
+  border-radius: 999px!important;
+  z-index: 10;
+}
+
+.newProductSwiper .swiper-scrollbar-drag {
+   background: #d3d3d3;
+  border-radius: 999px!important;
+  width: 50%!important;
+  left: 0%!important;
+}
+
+
+
+.footer, .style-gallery, .container {
+  max-width: 100%!important;
+  overflow-x: hidden!important;
+}
+
+/* กัน element ใด ๆ กว้างเกินคอนเทนเนอร์ */
+img, video, iframe { max-width: 100%; height: auto; }
+
+/* กันล้นจาก footer/แกลเลอรี่ */
+.site-footer,
+.style-gallery,
+.bestSellerSwiper,
+.newProductSwiper { overflow-x: clip!important; }  /* หรือ hidden ก็ได้ */
+
+
+/* =====================  ตัวแปร/สีหลัก  ===================== */
+:root{
+  --gutter: 35px;
+  --container: 1500px;        /* ความกว้างสูงสุดของคอนเทนต์ */
+  --footer-bg: #181818;       /* สีพื้น footer หลัก */
+  --footer-bg-2:#171616;      /* สีพื้นแถบล่าง */
+  --footer-text:#ffffff;      /* สีตัวอักษรหลัก */
+  --footer-muted:#d4d4d4;     /* สีข้อความรอง/อธิบาย */
+  --footer-line:#2A2D2F;      /* สีเส้นคั่น */
+  --link-hover:#ffffff;       /* สีลิงก์ตอน hover */
+}
+
+/* กล่องคุมความกว้างให้เท่ากันทั้งหน้า */
+.container{
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 0 20px;
+}
+
+/* ให้เฉพาะ footer กว้างขึ้น */
+.site-footer .container{
+  padding-inline: var(--gutter) !important;
+}
+
+/* (ถ้าต้องการทั้งหน้า) */
+.container{
+  padding-inline: var(--gutter) !important;
+}
+
+iframe{
+  position:relative;
+  top: 20px; 
+  align-items: center;
+  justify-content: center;
+  margin-left: 185px;
+  padding: 0;
+  height: 640px;
+  width: 1140px;
+}
+
+
+/* =====================  โครงสร้าง Footer  ===================== */
+.site-footer{
+  color: var(--footer-text);
+  background: var(--footer-bg);
+  position: relative;     /* กันกรณีโดน overlay จากบล็อกก่อนหน้า */
+  z-index: 1;
+  padding: 20px 100px;   /* บน-ล่าง = 40px, ซ้าย-ขวา = 100px */
+  margin-bottom: 0%;
+
+}
+
+
+
+/* แถวคอลัมน์ของ footer ใช้ CSS Grid */
+.footer-inner{
+  display: grid;
+  /* สัดส่วนคอลัมน์: ใกล้เคียงต้นฉบับ (ซ้าย/กลาง/กลาง/ขวา) */
+  grid-template-columns: 1.1fr 0.9fr 1.2fr 1.2fr;
+  padding: 10px 0 40px; /* บน 36px, ซ้าย-ขวา 0, ล่าง 10px */
+  align-items: flex-start;             /* ให้หัวคอลัมน์เริ่มเสมอกัน */
+}
+
+
+
+/* คอลัมน์แต่ละอันเป็นบล็อกปกติ (ไม่ใช้ flex เพื่อลดปัญหาลอยบน) */
+.footer-col{
+  display: block;
+  text-align: left;  
+  padding: 0px;
+  margin-left: 30px;
+                   /* ข้อความชิดซ้าย */
+}
+
+/* =====================  ข้อความ/ลิงก์  ===================== */
+.footer-title{
+  font-family: 'Kanit', sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  line-height: 1;
+  margin: 13px 0 19px;
+}
+.footer-title.club-benefits {
+  text-decoration: underline;   /* เส้นใต้ตัวอักษร */
+}
+
+.footer-links{
+  /* รีเซ็ตสไตล์ที่อาจสืบทอดมาจากเมนูส่วนอื่น */
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  position: static;
+}
+.footer-links li{ margin: 0px 0 5px; display: block; }
+.footer-links a{
+  color: #dbdbdb;
+  font-family: 'Kanit', sans-serif;
+  font-weight: lighter;
+  text-decoration: none;
+  opacity: 5;
+  font-size: 14px;
+  line-height: -2;                    /* ระยะบรรทัดอ่านสบาย */
+  display: inline;                     /* กันไม่ให้เป็น block ใหญ่ผิดปกติ */
+  position: static;
+  transform: none;
+
+}
+
+
+/* =====================  โซเชียล/ข้อความรอง  ===================== */
+.socials{ display: flex; gap: 10px; margin: 8px 0 6px; }
+
+/* ปุ่มโซเชียล: ไม่มีเส้นขอบ */
+.site-footer .social{
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -5px;
+  border: 0;                 /* ← ตัดเส้นขอบออก */
+  background: transparent;   /* พื้นโปร่ง */
+  gap: 0px;
+}
+
+/* ไอคอนข้างใน */
+.site-footer .social-icon{
+  width: 25px;
+  height: 25px;
+  display: block;
+  padding: 0px;
+}
+
+
+
+.muted{ color: var(--footer-muted); font-size: 14px; line-height: 1.7; margin-top: 0px;font-weight: lighter; }
+
+/* กล่อง QR (ขนาด และกรอบ) */
+.qr-box{
+  width: 100px; height: 100px;
+  border: 1px solid var(--footer-line);
+  background: #0e0f10;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.qr-box img{ width: 100%; height: 100%; object-fit: cover; }
+
+/* =====================  แถบล่างของ footer  ===================== */
+.footer-bottom{
+  background: var(--footer-bg-2);
+  border-top: 2.5px solid var(--footer-line);
+  padding-top: 10px ;
+  padding-bottom: 20px;
+  font-weight: lighter;
+  margin-left: 60px;
+  margin-right: 60px;
+  align-items: left;
+  
+}
+.bottom-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bottom-inner small{ color:#828282; text-align: left;  font-size: 15px; font-weight: lighter; font-family: 'Kanit', sans-serif;margin-left: -30px; }
+.footer-logo {
+  position: absolute;
+  right: 160px;   /* ระยะห่างจากขอบขวา */
+  bottom: 35px;  /* ระยะห่างจากขอบล่าง */
+}
+
+.footer-logo img {
+  width: 70px;   /* ปรับขนาดโลโก้ตามต้องการ */
+  height: auto;
+}
+
+
+.product-card {
+  font-family: 'Kanit', sans-serif;
+  text-align: left;
+}
+
+.product-image-wrapper img {
+  width: 110%;
+  height: 350px;
+  object-fit: cover;
+  margin-bottom: 10px;
+
+}
+
+
+
+/* Product Text */
+.product-name {
+  font-size: 16px;
+  font-weight: lighter;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.price {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.new-price1 {
+  color: #080707;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.old-price {
+  color: #686868;
+  font-weight: lighter;
+  text-decoration: line-through;
+}
+
+.color-dots {
+  display: flex;
+  justify-content: left;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #f6f5f5fa;
+  cursor: pointer;
+  outline: 1px solid #c7c7c7;
+}
+
+
+
+/* ซ่อน mobile-tabs บนหน้าจอขนาดใหญ่ */
+.mobile-tabs {
+  display: none !important;
+}
+
+/* แสดงเฉพาะตอนเป็นมือถือ (≤992px) */
+@media (max-width: 992px) {
+  .mobile-tabs {
+    display: flex !important;
+  }
+}
+
+
+
+/* ==================================================================== */
+/* === ส่วนขยาย Hamburger Menu และ Mobile Menu === */
+/* ==================================================================== */
+
+/* ---------- HAMBURGER (3 ขีดไม่เท่ากัน) ---------- */
+/* ---------- HAMBURGER (สามขีดสั้น–ยาว–สั้น) ---------- */
+.hamburger{
+  display:none; /* เดสก์ท็อปซ่อน */
+  position:relative;
+  width:34px;height:26px;
+  background:transparent;border:0;cursor:pointer;
+  z-index:1100;padding:0;left:8px;
+}
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after{
+  content:"";
+  position:absolute;left:0px;
+  height:1.5px;border-radius:3px;background:#111;
+   transition: none !important;
+}
+.hamburger span{ top:3px;  width:24px; }   /* บน – ยาวสุด */
+.hamburger span::before{ top:8px;  width:16px; } /* กลาง – สั้นสุด */
+.hamburger span::after{  top:17px; width:24px; } /* ล่าง – กลาง */
+
+/* เมื่อเปิด: แปลงเป็นกากบาท ✕ */
+.hamburger.active span{
+  top:60%; left:1px;          /* จัดจุดตัดกึ่งกลางพอดี */
+  width:22px;
+  transform:translateY(-50%) rotate(140deg);    /* มุม +43° */
+}
+.hamburger.active span::before{
+  opacity:0;                  /* ซ่อนขีดกลาง */
+  transform:scaleX(.6);
+}
+.hamburger.active span::after{
+  top:60%; left:0px;
+  width:22px;
+  transform:translateY(-50%) rotate(-95deg);   /* มุม -43° */
+}
+
+/* ---------- DRAWER (layout แบบรูปที่ 2) ---------- */
+.drawer{
+  position:fixed; top:0; left:0;
+  height:100vh;
+  width: 84vw;                /* กว้างคล้ายตัวอย่าง */
+  max-width: 380px;           /* ล็อกไม่ให้กว้างเกิน */
+  background:#fff;
+  box-shadow: 2px 0 12px rgba(0,0,0,.15);
+  transform: translateX(-100%);
+  transition: transform .28s ease;
+  z-index:1099;
+  display:flex; flex-direction:column;
+}
+.drawer.open{ transform: translateX(0); }
+.drawer[aria-hidden="true"]{ visibility:hidden; }
+.drawer.open[aria-hidden="true"]{ visibility:visible; }
+
+.drawer-backdrop{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.35);
+  z-index:1098;
+}
+
+/* ---------- Header ---------- */
+.drawer-header{
+  display:flex; align-items:center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eee;
+  
+}
+.drawer-close{
+  background:none; border:0; cursor:pointer;
+  font-size: 26px; line-height: 1;
+  width: 32px; height: 32px;
+  display:flex; align-items:center; justify-content:center;
+}
+.drawer-logo{
+  font-weight: 800;            /* ให้โลโก้เด่น */
+  font-size: 20px;
+  color:#111;
+}
+.drawer-logo .first-word{ color:#ffb83f; }  /* โทนเหลืองแบบตัวอย่าง */
+.drawer-spacer{ flex:1; }                   /* เว้นที่ขวา */
+
+/* ---------- รายการเมนู ---------- */
+.drawer-nav{ padding: 0 0 18px; overflow-y:auto; }
+.drawer-list{
+  list-style:none; margin: 0; padding: 0;
+}
+.drawer-list li{
+  padding: 16px 18px;
+  border-bottom: 1px solid #eeeeee;   /* เส้นแบ่งเทาอ่อน */
+}
+.drawer-list a{
+  display:block;
+  text-decoration: none !important;
+  color:#222 !important;
+  font-size: 16px;
+  font-weight: 700;                   /* น้ำหนักตัวอักษรแบบตัวอย่าง */
+}
+.drawer-list li:hover{ background:#f8f8f8; }
+
+
+
+/* ---------- ปุ่มแบบ pill ---------- */
+.drawer-actions{
+  display:flex; gap: 12px;
+  padding: 8px 18px 14px;
+}
+.btn{
+  appearance:none; border:0;
+  padding: 10px 16px;
+  border-radius: 999px;            /* pill */
+  font-weight: 700; cursor:pointer;
+  font-size: 14px;
+}
+.btn.yellow{ background:#ffc400; color:#111; }
+.btn.outline{ background:#fff; border:1px solid #ddd; color:#333; }
+
+/* ---------- บรรทัดภาษา ---------- */
+.drawer-lang{
+  padding: 6px 18px 18px;
+  font-size: 16px; color:#444;
+}
+.drawer-lang a{ color:#111; text-decoration:none; }
+
+/* ล็อกสกอลล์เมื่อเปิด */
+body.no-scroll{ overflow:hidden; }
+
+/* ========== FIX LAYOUT: Drawer เป็นคอลัมน์เดียวจริง ๆ ========== */
+
+/* ขนาด/ตำแหน่ง Drawer */
+ .drawer{
+    width:100vw !important;     /* ⇦ เต็มจอ */
+    max-width:none !important;
+    height:100vh;
+    left:0; top:0;
+    transform:translateX(-100%);
+    display:flex; flex-direction:column;
+    background:#fff;
+    box-shadow:none;             /* ให้ขอบเนียนแบบตัวอย่าง */
+  }
+  .drawer.open{ transform:translateX(0); }
+
+/* Header */
+.drawer-header{
+    position:sticky; top:0; z-index:1;
+    display:flex; align-items:center; gap:12px;
+    padding:14px 20px;
+    background:#fff;
+    border-bottom:1px solid #eee;
+  }
+.drawer-close{
+  background:none; border:0; cursor:pointer;
+  width:32px; height:32px; line-height:1; font-size:26px;
+  display:flex; align-items:center; justify-content:center;
+}
+.drawer-logo{ font-size:20px; font-weight:800; color:#111; }
+.drawer-logo .first-word{ color:#ffb83f; }
+.drawer-spacer{ flex:1; }
+
+/* กลุ่มเนื้อหาใน Drawer ต้อง “stack” ลงมาแนวตั้งทั้งหมด */
+.drawer-nav{
+  display:block !important;         /* กันสไตล์อื่น ๆ มาทับ */
+  width:100%;
+  padding:0 0 5px;
+  margin-left: -8px !important ;
+  overflow-y:auto;
+}
+.drawer-nav > *{
+  display:block !important;
+  width:100% !important;            /* <<< บังคับเต็มความกว้าง */
+  box-sizing:border-box;
+}
+
+/* รายการเมนู – เต็มกว้าง, เส้นคั่นเทาอ่อน, ตัวหนา */
+ .drawer-list{ margin:0; padding:0; list-style:none; }
+  .drawer-list li{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 20px;
+    border-bottom:1px solid #ececec;
+  }
+  .drawer-list a{
+    flex:1 1 auto;
+    color:#111 !important; text-decoration:none !important;
+    font-size:18px; font-weight:700;
+  }
+  /* ลูกศรขวา */
+  .drawer-list li::after{
+    content:"";
+    flex:0 0 14px; width:16px; height:16px; margin-left:10px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'><path d='M1.5 1.2L6.3 6 1.5 10.8' fill='none' stroke='%23999' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center/contain;
+  }
+  .drawer-list li:hover{ background:#f8f8f8; }
+
+/* ข้อความสิทธิประโยชน์ / ปุ่ม / ภาษา – เว้นระยะเท่ากัน และชิดซ้ายปกติ */
+.drawer-note {
+  padding: 16px 18px;
+  font-weight: 300 !important;
+  font-size: 14px !important;
+  color: #666666ca;
+  line-height: 1.6;
+  white-space: normal !important;     /* ✅ อนุญาตให้ตัดบรรทัด */
+  word-wrap: break-word !important;   /* ✅ ตัดคำยาวถ้าจำเป็น */
+  overflow-wrap: anywhere !important; /* ✅ ป้องกันล้นขอบ */
+  display: block !important;          /* ✅ ให้ทำงานเป็นกล่องบล็อก */
+  width: 100%;                        /* ✅ ใช้พื้นที่เต็มของ Drawer */
+  box-sizing: border-box;
+}
+
+.drawer-actions {
+  padding: 12px 20px 20px;
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  margin-left: -2%!important;
+  padding: 12px 24px;               /* <<< ปรับขนาดให้ใหญ่ขึ้น */
+  border-radius: 100px!important;              /* <<< มุมโค้งมนแบบรูปที่ 1 */
+  font-weight: 1000;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: all 0.2s ease;
+}
+.btn { min-width: 120px!important; height: 45px!important; }
+
+
+.btn.yellow {
+  background: #ffc400;
+  color: #ffffff;
+  border: none;
+  margin-right: 3% ;
+}
+
+.btn.outline {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+}
+
+
+
+
+.drawer-lang{
+  padding:6px 18px 18px;
+  font-size:16px; color:#666666ca; 
+   font-weight:300;
+}
+.drawer-lang a{ color:#414141; text-decoration:none;  font-weight:300;}
+
+/* พื้นหลังมืด + ล็อกสกอลล์ */
+.drawer-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:1098; }
+body.no-scroll{ overflow:hidden; }
+
+
+/* ---------- MOBILE LAYOUT ---------- */
+@media (max-width: 992px){
+  /* ซ่อนเมนูเดสก์ท็อป */
+  nav .menu, nav .icons, nav .language-selector{ display:none !important; }
+  /* แสดงปุ่ม + จัดโลโก้ชิดซ้ายสวย ๆ */
+  .hamburger{
+    display:inline-block;
+    position:relative;
+    z-index: 5000 !important;
+    pointer-events:auto;
+  
+  }
+  nav{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 12px !important; justify-content:flex-start; 
+  }
+  /* เอาค่ามาร์จิ้น/ทรานสฟอร์มที่เคยดันเลย์เอาต์ออกให้หมด */
+  nav .first-word, nav > div { margin-left:0 !important; transform:none !important; }
+}
+
+:root{
+  --navH: 56px;   /* ความสูงแถบบน */
+  --tabsH: 44px;  /* ความสูงแถบเมนูล่าง */
+}
+
+/* มือถือ: ทำ nav เป็นสองแถว (บน/ล่าง) */
+@media (max-width: 992px){
+
+  /* nav = grid 2 แถว */
+  nav{
+    display:grid !important;
+    grid-template-columns: auto 1fr auto;        /* ซ้าย | กลาง | ขวา */
+    grid-template-rows: var(--navH) auto;         /* แถวบน | แถวล่าง */
+    align-items:center;
+    column-gap:8px;
+    padding:0 !important;
+    height:auto;                                   /* ให้สูงเท่าจริง */
+    background:#fff;
+    border-bottom:1px solid #eaeaea;
+  }
+
+  /* ปุ่ม 3 ขีด = แถวบน คอลัมน์ซ้าย */
+  .hamburger{
+    grid-column:1; grid-row:1;
+    justify-self:start;
+  }
+
+  /* โลโก้ = แถวบน คอลัมน์กลาง */
+  nav > div:first-of-type{
+    grid-column:2; grid-row:1;
+    
+    white-space:nowrap;
+    line-height:1;
+    font-size:22px;
+    margin:0 !important;
+    transform:none !important;
+  }
+
+  /* ไอคอน = แถวบน คอลัมน์ขวา */
+  nav .icons{
+    grid-column:3; grid-row:1;
+    display:flex !important;
+    align-items:center;
+    justify-content:flex-end;
+    gap:16px;
+  }
+  nav .icons img{ width:22px; height:22px; }
+
+  /* แถบเมนู = แถวล่าง กินเต็มกว้าง */
+  .mobile-tabs{
+    justify-self:center;
+    grid-column:1 / -1; grid-row:2;
+    display:flex;
+    gap:6px;
+    padding:8px 12px;
+    border-top:1px solid #f5f5f5;
+    border-bottom:1px solid #eaeaea;
+    background:#fff;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-tabs .tab{
+    flex:0 0 auto;
+    appearance:none;
+    background:none; border:0;
+    padding:6px 10px 12px;
+    font:inherit; font-size:14px; color:#111;
+    position:relative; cursor:pointer;
+  }
+  .mobile-tabs .tab.active{ font-weight:800; }
+  .mobile-tabs .tab.active::after{
+    content:"";
+    position:absolute; left:8px; right:8px; bottom:4px;
+    height:3px; border-radius:3px; background:#111;
+  }
+}
+
+/* ===== ขนาดสำหรับมือถือ (Mobile) ===== */
+@media (max-width: 992px) {
+  /* ปรับขนาด swiper */
+  .swiper {
+    width: 90%;
+    height: 700px; /* ปรับความสูงให้เหมาะสม */
+   margin: 30px!important;
+
+  }
+
+  .swiper-slide {
+    width: 100%; /* ให้แสดงหนึ่งรูปในแต่ละหน้า */
+    height: 100%;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ปรับความสูงของปุ่มลูกศร */
+  .swiper-button-next.custom-next,
+  .swiper-button-prev.custom-prev {
+    width: 25px;
+    height: 25px;
+  }
+
+  /* ปรับตำแหน่งปุ่มลูกศร */
+  .swiper-button-next.custom-next,
+  .swiper-button-prev.custom-prev {
+    top: 40%;
+    width: 25px;
+    height: 25px;
+  }
+
+  /* ปรับตำแหน่ง dots */
+  .swiper-pagination {
+    bottom: 10px; /* ให้ dots อยู่ใกล้ขอบล่าง */
+  }
+
+  .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* ===== ขนาดสำหรับไอแพด (Tablet) ===== */
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* ปรับขนาด swiper */
+  .swiper {
+    width: 100%;
+    height: 600px; /* ปรับความสูงให้เหมาะสม */
+    margin: 0px!important;
+    top: 10px;
+    margin-bottom: 50px!important;
+  }
+
+  .swiper-slide {
+    width: 50%; /* แสดง 2 รูปในแต่ละหน้า */
+    height: 100%;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ปรับขนาดปุ่มลูกศร */
+  .swiper-button-next.custom-next,
+  .swiper-button-prev.custom-prev {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* ปรับตำแหน่ง dots */
+  .swiper-pagination {
+    bottom: 20px; /* ให้ dots อยู่ต่ำกว่ารูป */
+  }
+
+  .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .category-grid {
+    grid-template-columns: repeat(4, 1fr); /* แสดง 4 คอลัมน์ */
+    padding: 10px 80px;  /* ลด padding */
+  }
+
+  .category-item img {
+    width: 150px; /* ลดขนาดรูป */
+    height: 150px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-title{
+padding-top: 50%!important;
+padding-bottom: -80%!important;;
+  }
+  .category-grid {
+    grid-template-columns: repeat(4, 1fr); /* แสดง 4 คอลัมน์ */
+    padding: 10px 40px; /* ลด padding */
+    padding-top: 10%!important; }
+
+  .category-item img {
+    width: 120px; /* ลดขนาดรูป */
+    height: 120px;
+  }
+}
+
+/* ===== ปรับ Top Features สำหรับมือถือและไอแพด ===== */
+.top-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px 40px;
+  background-color: #ffffff;
+  max-width: 1300px;
+  align-items: center;
+  margin: auto;
+  margin-top: -10px;
+  margin-bottom: 50px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  color: #323232;
+  background: #f8f8f8;
+  padding: 20px 10px;
+  max-width: 500px;
+  max-height: 2000px;
+}
+
+.feature-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-right: -5%;
+  margin-top: -7%;
+}
+
+.feature-item img.small-icon {
+  width: 30px;
+  height: 30px;
+  padding: 2px ;
+  margin-top: -5%;
+}
+
+.online-exclusive {
+  line-height: 1.4;
+}
+
+.online-exclusive span {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 0.9em;
+}
+
+.feature-item div {
+  font-family: 'Kanit', sans-serif;
+  font-weight: lighter;
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.6); /* ทำให้จาง */
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feature-item div strong {
+  font-family: 'Kanit', sans-serif;
+  font-size: 17px;
+  color: #000000; /* ทำให้หัวข้อยังคงเข้ม */
+  margin: 0%;
+  font-weight: bold;
+}
+
+/* ===== เมื่อหน้าจอลดลง (มือถือและไอแพด) ===== */
+@media (max-width: 1199px) {
+  .top-features {
+    padding: 20px 30px; /* ลด padding */
+  }
+
+  .feature-item {
+    font-size: 16px; /* ลดขนาดข้อความ */
+    padding: 15px 8px; /* ปรับ padding */
+  }
+
+  .feature-item img {
+    width: 50px; /* ลดขนาดไอคอน */
+    height: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .top-features {
+    padding: 20px 15px; /* ลด padding */
+  }
+
+  .feature-item {
+    font-size: 14px; /* ลดขนาดข้อความ */
+    padding: 12px 5px; /* ปรับ padding */
+  }
+
+  .feature-item img {
+    width: 40px; /* ลดขนาดไอคอน */
+    height: 40px;
+  }
+}
+
+
+/* สำหรับหน้าจอมือถือ */
+@media (max-width: 767px) {
+  .bestSellerSwiper {
+    margin-left: 5% !important;  /* เอา margin-left ออกเพื่อให้ไม่ทับ */
+    padding-bottom: 0px; /* เพิ่มพื้นที่ให้ scrollbar */
+  }
+
+  .bestSellerSwiper .swiper-slide1 {
+    flex: 0 0 calc(50% - 10px) !important;  /* แสดง 2 รูปต่อแถว */
+    width: calc(50% - 10px) !important;
+    margin-right: 0px!important;
+  }
+
+  .bestSellerSwiper .swiper-scrollbar {
+    width: 95% !important;  /* ทำให้แถบ scrollbar ขยายไปถึง 88% */
+    bottom: 250px !important;  /* ให้ scrollbar อยู่ใกล้ขอบล่าง */
+  }
+}
+
+/* สำหรับหน้าจอไอแพด */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .bestSellerSwiper {
+    margin-left: 0 !important;  /* เอา margin-left ออกเพื่อให้ไม่ทับ */
+    padding-bottom: 28px; /* เพิ่มพื้นที่ให้ scrollbar */
+  }
+
+  .bestSellerSwiper .swiper-slide1 {
+    flex: 0 0 calc(33.33% - 10px) !important;  /* แสดง 3 รูปต่อแถว */
+    width: calc(33.33% - 10px) !important;
+    margin-right: 0px;
+  }
+
+  .bestSellerSwiper .swiper-scrollbar {
+    width: 95% !important;  /* ทำให้แถบ scrollbar ขยายไปถึง 88% */
+    bottom: 0px !important;  /* ให้ scrollbar อยู่ใกล้ขอบล่าง */
+  }
+}
+
+/* ===== Mobile (≤767px): 2 รูป/แถว ===== */
+@media (max-width: 767px){
+  .newProductSwiper{ margin-left: 5% !important;  /* เอา margin-left ออกเพื่อให้ไม่ทับ */
+    padding-bottom: 0px; /* เพิ่มพื้นที่ให้ scrollbar */ }
+
+  .newProductSwiper .swiper-slide1 {
+    flex: 0 0 calc(50% - 10px) !important;  /* แสดง 2 รูปต่อแถว */
+    width: calc(50% - 10px) !important;
+    margin-right: 0px!important;
+  }
+  .newProductSwiper .swiper-scrollbar{ width: 95% !important;  /* ทำให้แถบ scrollbar ขยายไปถึง 88% */
+    bottom: 200px !important;  /* ให้ scrollbar อยู่ใกล้ขอบล่าง */ margin-left: -50px;  }
+}
+
+/* ===== iPad (768–1024px): 3 รูป/แถว ===== */
+@media (min-width: 768px) and (max-width: 1024px){
+  .newProductSwiper {
+    margin-left: 0 !important;  /* เอา margin-left ออกเพื่อให้ไม่ทับ */
+    padding-bottom: 40px; /* เพิ่มพื้นที่ให้ scrollbar */
+  }
+
+  .newProductSwiper .swiper-slide1 {
+    flex: 0 0 calc(33.33% - 10px) !important;  /* แสดง 3 รูปต่อแถว */
+    width: calc(33.33% - 10px) !important;
+    margin-right: 0px;
+  }
+
+  .newProductSwiper .swiper-scrollbar {
+    width: 95% !important;  /* ทำให้แถบ scrollbar ขยายไปถึง 88% */
+    bottom: 10px !important;  /* ให้ scrollbar อยู่ใกล้ขอบล่าง */
+  }
+}
+
+
+@media (max-width: 767px) {
+  .promo {
+    
+    padding: 0 12px;
+    margin-left: -20%!important;
+  }
+
+  .promo-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .promo-card {
+    aspect-ratio: 16 / 12;         /* สูงขึ้นนิด เพื่อแสดงเต็มจอมือถือ */
+    max-width: 80%;                /* ลดขนาดกรอบรวม */
+    margin: 0 auto;
+  }
+}
+
+/* === iPad (768–1024px): 2 คอลัมน์ + ลดขนาดลงเล็กน้อย === */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .section-title2 {margin-top: 10%;
+  }
+    
+
+  .promo {
+    max-width: 1000px!important;              /* จำกัดความกว้าง */
+    padding: 0 0px;
+   margin-left: -2%!important;
+  }
+
+  .promo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .promo-card {
+    aspect-ratio: 12 / 7.5 !important;
+  }
+}
+
+
+/* สำหรับหน้าจอไอแพด (ตั้งแต่ 768px ถึง 1199px) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  iframe {
+    width: 90%; /* ปรับความกว้างเป็น 90% ของพื้นที่ */
+    height: 500px; /* ปรับความสูงให้พอเหมาะ */
+    margin-right: 500%!important;
+    margin-left: 5%!important;
+    align-items: center;
+  justify-content: center; 
+  }
+}
+
+/* สำหรับหน้าจอมือถือ (ต่ำกว่า 768px) */
+@media (max-width: 767px) {
+  iframe {
+    width: 100%; /* ให้ iframe กว้างเต็มหน้าจอ */
+    height: 300px; /* ปรับความสูงให้เหมาะสมกับมือถือ */
+    margin-left: 0; /* ลบระยะห่างซ้าย */
+    margin-right: 0; /* ลบระยะห่างขวา */
+    align-items: center;
+  justify-content: center; 
+  }
+}
+
+
+/* ====== iPad / Tablet (≤ 1024px) ====== */
+@media (max-width: 1024px){
+  .style-gallery{
+    padding: 32px 20px 14px;
+    margin-top: -2% !important;          /* ไม่ใช้ margin บวก/ลบให้เลย์เอาต์นิ่ง */
+    margin-bottom: -20% !important;
+    margin-left: 5% !important;
+    overflow-x: hidden!important;
+  }
+
+  .section-title{
+    margin: 0 0 12px !important;       /* ไม่ดันลงด้วย % */
+    font-size: 22px;
+  }
+
+  .style-gallery .swiper-slide img{
+    width: 100% !important;
+    height: auto !important; 
+    object-fit: cover;
+    overflow-x: hidden!important;
+
+  
+  }
+
+  .sg-prev,.sg-next{ width:32px; height:32px; top:50%; }
+  .sg-prev::after,.sg-next::after{ font-size:18px; }
+
+  .sg-dots{
+    position: relative !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 600% !important;    /* อยู่ใต้ภาพเสมอ */
+    margin-top: -900%!important;
+  }
+  .sg-dots .sg-dot{ width:9px; height:9px; }
+}
+
+/* ====== Mobile (≤ 768px) ====== */
+@media (max-width: 768px){
+  .style-gallery{
+    padding: 10px!important;
+    margin-bottom: 20%!important;
+    margin-top: -30% !important; 
+    overflow-x: hidden!important;
+  }
+
+  .section-title{
+    font-size: 20px;
+    margin-top: -50%!important;
+    margin-bottom: 10px;
+   gap: 2px!important;
+  }
+
+  .style-gallery .swiper-slide img{
+    width: 100% !important;          /* จาก 100% → 85% ให้เล็กลงหน่อย */
+  height: auto !important;        /* ให้ปรับอัตราส่วนตามภาพ */
+    object-fit: cover;
+  padding: 0%!important;
+  padding-bottom: -0%!important;
+  margin-bottom: -100%!important;
+  }
+
+  .sg-prev,.sg-next{
+    width: 28px; height: 28px;
+    top: 46%;                          /* อยู่กึ่งกลางภาพจริง */
+    background: rgba(0,0,0,.45);
+  }
+  .sg-prev{ left: 6px; }
+  .sg-next{ right: 6px; }
+  .sg-prev::after,.sg-next::after{ font-size:16px; }
+
+  .sg-dots{
+    position: relative !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-left: -50%!important;
+    margin-top: -40% !important;    /* ไม่ใช้ค่า -margin */
+    margin-bottom: 0%!important;
+    z-index: 550;
+  }
+  .sg-dots .sg-dot{ width:8px; height:8px; opacity:.6; }
+  .sg-dots .sg-dot.active{ opacity:1; transform:scale(1.2); }
+}
+
+
+
+/* =====================  Responsive ===================== */
+
+/* สำหรับมือถือ */
+/* สำหรับมือถือ */
+@media (max-width: 767px) {
+  .site-footer {
+    padding: 20px 20px; /* ลดการ padding */
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr; /* ใช้ 1 คอลัมน์ */
+    padding: 10px 0 20px;
+  }
+
+  .footer-col {
+    margin-left: 0;
+    padding: 0;
+    text-align: left; /* จัดชิดซ้าย */
+  }
+
+  .footer-logo {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 50px;
+    height: auto;
+  }
+
+  .bottom-inner {
+    flex-direction: column;
+    align-items: flex-start; /* จัดชิดซ้าย */
+    gap: 10px;
+  }
+
+  .footer-links {
+    text-align: left; /* จัดชิดซ้ายลิงก์ */
+  }
+
+  .socials {
+    justify-content: flex-start; /* จัดชิดซ้ายโซเชียล */
+  }
+}
+
+
+/* สำหรับไอแพด */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .site-footer {
+    padding: 20px 40px; /* เพิ่มการ padding */
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr 1fr; /* 3 คอลัมน์ */
+    padding: 10px 0 20px;
+  }
+
+  .footer-col {
+    margin-left: 0;
+    padding: 0;
+    text-align: left; /* จัดซ้าย */
+  }
+
+  .footer-logo {
+    position: absolute;
+    right: 80px;
+    bottom: 30px;
+    width: 60px;
+    height: auto;
+  }
+
+  .bottom-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .socials {
+    justify-content: flex-start;
+  }
+}
