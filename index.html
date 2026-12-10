@@ -98,8 +98,8 @@
           <a href="#">กรอบทรงสี่เหลี่ยมผืนผ้า</a>
           </div>
           
+        </ul>
       </li>
-      </ul>
 
        <li><a href="#">โปรโมชั่น</a></li>
        <li><a href="#">คลับ </a></li>
@@ -113,7 +113,7 @@
     
       <div class="language-selector">
       <button class="language-btn"> Thai 
-        <img src="img/arrow-down.png" alt="h" ></a>
+        <img src="img/arrow-down.png" alt="h">
         </button>
         </div>    </div> 
    
@@ -189,7 +189,7 @@ const swiper = new Swiper(".mySwiper", {
     </div>
   </div>
   <div class="feature-item">
-    <img src="img/logo.jpg" alt="club"class="small-icon" alt="club">
+    <img src="img/logo.jpg" class="small-icon" alt="club">
     <div>
       <strong>สิทธิพิเศษสมาชิก</strong><br>
       ช็อปไว ใช้สะดวก
@@ -365,14 +365,11 @@ const swiper = new Swiper(".mySwiper", {
   <!-- แถบสกรอลล์ -->
   <div class="swiper-scrollbar"></div>
 </div>
-<!-- ต้องมีไฟล์ Swiper ก่อนใช้งาน (ถ้ายังไม่ได้ใส่) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 <script>
- const bestSellerSwiper = new Swiper(".bestSellerSwiper", {
-  slidesPerView: 'auto',
-  spaceBetween: 16,
+const bestSellerSwiper = new Swiper(".bestSellerSwiper", {
+  slidesPerView: 2,
+  spaceBetween: 12,
   grabCursor: true,
   freeMode: true,
   scrollbar: {
@@ -381,26 +378,11 @@ const swiper = new Swiper(".mySwiper", {
     hide: false
   },
   breakpoints: {
-    1200: { slidesPerView: 5 },
-    768: { slidesPerView: 3 },
-    480: { slidesPerView: 2 }
+    768: { slidesPerView: 3, spaceBetween: 16 },
+    1200: { slidesPerView: 5, spaceBetween: 18 }
   }
 });
-
 </script>
-
-
-
-
-  </div>
-  <div class="swiper-scrollbar1"></div>
-</div>
-
-
-
-  <!-- เส้น progress bar -->
-  <div class="swiper-pagination"></div>
-</div>
 
 <script>
   function changeImage(dotElement, newSrc) {
@@ -436,10 +418,10 @@ const swiper = new Swiper(".mySwiper", {
 </section>
 
 <h2 class="my-mc-way">
-  MY <span class="mc">C&K</span> MY WAY<br><span class="small-text">ชีวิต...เต็มแม็ค</span></br>
+  MY <span class="mc">C&K</span> MY WAY<br><span class="small-text">ชีวิต...เต็มแม็ค</span>
 </h2>
 <iframe src="https://www.youtube.com/embed/-8AF_OlId0M?autoplay=1&mute=1&controls=0&loop=1&playlist=-8AF_OlId0M" 
-frameborder="0" width="1100px" height="700px" allowfullscreen></iframe>
+frameborder="0" allowfullscreen></iframe>
 <div class="wrap">
     
 <!-- ===== สินค้าใหม่ ===== -->
@@ -560,40 +542,23 @@ frameborder="0" width="1100px" height="700px" allowfullscreen></iframe>
 
 <script>
 const newProductSwiper = new Swiper(".newProductSwiper", {
-  slidesPerView: 5,
-  spaceBetween: 18,
+  slidesPerView: 2,
+  spaceBetween: 12,
+  grabCursor: true,
   freeMode: true,
   watchSlidesProgress: true,
-  slidesOffsetBefore: 40,
-  slidesOffsetAfter: 40,
   scrollbar: {
     el: ".newProductSwiper .swiper-scrollbar",
     draggable: true,
     hide: false,
   },
   breakpoints: {
-    1199: { slidesPerView: 5 },
-    768: { slidesPerView: 3 },
-    0: { slidesPerView: 2 },
+    768: { slidesPerView: 3, spaceBetween: 16 },
+    1200: { slidesPerView: 5, spaceBetween: 18 },
   },
   mousewheel: { forceToAxis: true },
-  on: {
-    afterInit(sw) {
-      const gap = sw.params.spaceBetween || 0;
-      sw.wrapperEl.style.paddingRight = gap + "px";
-    },
-    resize(sw) {
-      const gap = sw.params.spaceBetween || 0;
-      sw.wrapperEl.style.paddingRight = gap + "px";
-    },
-  },
 });
 </script>
-
-
-
-  </div>
-  <div class="swiper-scrollbar"></div>
 </div>
 
 <section class="style-gallery">
@@ -624,7 +589,6 @@ const newProductSwiper = new Swiper(".newProductSwiper", {
     <div class="sg-dots" id="sgDots"></div>
   </div>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const SG_TOTAL = 13;  // จำนวน slide
@@ -655,13 +619,11 @@ document.addEventListener('DOMContentLoaded', function() {
     loop: true,
     autoplay: { delay: 3000, disableOnInteraction: false },
     navigation: { nextEl: '.custom-next1', prevEl: '.custom-prev1' },
-    pagination: { el: '.gallerySwiper .swiper-pagination', clickable: true, dynamicBullets: true },
-    slidesPerView: 5,
-    spaceBetween: 15,
+    slidesPerView: 2,
+    spaceBetween: 8,
     breakpoints: {
-      1024: { slidesPerView: 4, spaceBetween: 10 },
-      768:  { slidesPerView: 3, spaceBetween: 8 },
-      480:  { slidesPerView: 2, spaceBetween: 5 }
+      768:  { slidesPerView: 3, spaceBetween: 12 },
+      1200: { slidesPerView: 5, spaceBetween: 15 }
     },
     on: {
       init(sw){ updateDots(sw); },
@@ -759,12 +721,12 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="footer-bottom">
     <div class="container bottom-inner">
       <small>© <span id="year"></span> charles&keith. All rights reserved</small>
-     
+      <div class="footer-logo">
+        <img src="img/Screenshot 2025-07-27 033413.png" alt="DPD Logo">
+      </div>
     </div>
   </div>
-  <div class="footer-logo">
-  <img src="img/Screenshot 2025-07-27 033413.png" alt="DPD Logo">
-</div>
+</footer>
 
 <!-- ========== DRAWER (เมนูมือถือ) ========== -->
 <div class="drawer" id="mobileDrawer" aria-hidden="true">
@@ -774,7 +736,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="drawer-spacer" aria-hidden="true"></div>
   </div>
 
-  <nav class="drawer-nav">
+  <div class="drawer-nav" role="navigation" aria-label="เมนูมือถือ">
     <ul class="drawer-list">
       <li><a href="#">สินค้าใหม่</a></li>
       <li><a href="#">สินค้าทั้งหมด</a></li>
@@ -797,7 +759,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="drawer-lang">
       Language: <a href="#">ENG</a> | <strong>Thai</strong>
     </div>
-  </nav>
+  </div>
 </div>
 
 <!-- พื้นหลังมืดตอนเปิด -->
